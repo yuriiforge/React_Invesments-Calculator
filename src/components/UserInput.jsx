@@ -1,22 +1,6 @@
-import { useState } from 'react';
 import { userInputFields } from '../constants/userInputFields';
 
-const UserInput = () => {
-  const [userInput, setUserInput] = useState({
-    initialInvestment: 10_000,
-    annualInvesmtnet: 1200,
-    expectedReturn: 6,
-    duration: 10,
-  });
-
-  const handleUserInputChange = (inputIdentifier, newValue) => {
-    setUserInput((prevUserInput) => {
-      return {
-        ...prevUserInput,
-        [inputIdentifier]: newValue,
-      };
-    });
-  };
+const UserInput = ({ onInputChange, userInput }) => {
   return (
     <section id="user-input">
       <div className="input-group">
@@ -27,10 +11,7 @@ const UserInput = () => {
             required
             value={userInput.initialInvestment}
             onChange={(e) =>
-              handleUserInputChange(
-                userInputFields.initialInvestment,
-                e.target.value
-              )
+              onInputChange(userInputFields.initialInvestment, e.target.value)
             }
           />
         </p>
@@ -41,10 +22,7 @@ const UserInput = () => {
             required
             value={userInput.annualInvesmtnet}
             onChange={(e) =>
-              handleUserInputChange(
-                userInputFields.annualInvesmtnet,
-                e.target.value
-              )
+              onInputChange(userInputFields.annualInvesmtnet, e.target.value)
             }
           />
         </p>
@@ -57,10 +35,7 @@ const UserInput = () => {
             required
             value={userInput.expectedReturn}
             onChange={(e) =>
-              handleUserInputChange(
-                userInputFields.expectedReturn,
-                e.target.value
-              )
+              onInputChange(userInputFields.expectedReturn, e.target.value)
             }
           />
         </p>
@@ -71,7 +46,7 @@ const UserInput = () => {
             required
             value={userInput.duration}
             onChange={(e) =>
-              handleUserInputChange(userInputFields.duration, e.target.value)
+              onInputChange(userInputFields.duration, e.target.value)
             }
           />
         </p>
