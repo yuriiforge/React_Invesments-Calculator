@@ -11,7 +11,10 @@ const UserInput = ({ onInputChange, userInput }) => {
             required
             value={userInput.initialInvestment}
             onChange={(e) =>
-              onInputChange(userInputFields.initialInvestment, e.target.value)
+              onInputChange(
+                userInputFields.initialInvestment,
+                parseInt(e.target.value)
+              )
             }
           />
         </p>
@@ -20,9 +23,12 @@ const UserInput = ({ onInputChange, userInput }) => {
           <input
             type="number"
             required
-            value={userInput.annualInvesmtnet}
+            value={userInput.annualInvestment}
             onChange={(e) =>
-              onInputChange(userInputFields.annualInvesmtnet, e.target.value)
+              onInputChange(
+                userInputFields.annualInvestment,
+                parseInt(e.target.value)
+              )
             }
           />
         </p>
@@ -35,7 +41,10 @@ const UserInput = ({ onInputChange, userInput }) => {
             required
             value={userInput.expectedReturn}
             onChange={(e) =>
-              onInputChange(userInputFields.expectedReturn, e.target.value)
+              onInputChange(
+                userInputFields.expectedReturn,
+                parseInt(e.target.value)
+              )
             }
           />
         </p>
@@ -46,7 +55,7 @@ const UserInput = ({ onInputChange, userInput }) => {
             required
             value={userInput.duration}
             onChange={(e) =>
-              onInputChange(userInputFields.duration, e.target.value)
+              onInputChange(userInputFields.duration, parseInt(e.target.value))
             }
           />
         </p>

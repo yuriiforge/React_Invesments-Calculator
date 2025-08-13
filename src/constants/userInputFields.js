@@ -1,6 +1,6 @@
 export const userInputFields = {
   initialInvestment: 'initialInvestment',
-  annualInvesmtnet: 'annualInvesmtnet',
+  annualInvestment: 'annualInvesmtnet',
   expectedReturn: 'expectedReturn',
   duration: 'duration',
 };

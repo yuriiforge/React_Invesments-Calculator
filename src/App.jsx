@@ -6,7 +6,7 @@ import Results from './components/Results';
 function App() {
   const [userInput, setUserInput] = useState({
     initialInvestment: 10_000,
-    annualInvesmtnet: 1200,
+    annualInvestment: 1200,
     expectedReturn: 6,
     duration: 10,
   });
