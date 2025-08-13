@@ -11,11 +11,13 @@ function App() {
     duration: 10,
   });
 
+  const inputIsValid = userInput.duration >= 1;
+
   const handleUserInputChange = (inputIdentifier, newValue) => {
     setUserInput((prevUserInput) => {
       return {
         ...prevUserInput,
-        [inputIdentifier]: newValue,
+        [inputIdentifier]: parseInt(newValue),
       };
     });
   };
@@ -24,7 +26,11 @@ function App() {
     <>
       <Header />
       <UserInput onInputChange={handleUserInputChange} userInput={userInput} />
-      <Results userInput={userInput} />
+      {inputIsValid ? (
+        <Results userInput={userInput} />
+      ) : (
+        <p className="center">Please enter valid duration (duration {'>'} 0)</p>
+      )}
     </>
   );
 }
